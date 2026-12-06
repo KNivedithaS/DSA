@@ -1,21 +1,19 @@
 class Solution(object):
     def romanToInt(self, s):
-        romanchar=['M', 'D', 'C', 'L', 'X', 'V', 'I']
-        charval=[1000,500,100,50,10,5,1]
-        n,sum=len(s),0
-        for i in range(n):
-            value,nextvalue=0,0
-            for j in range(7):
-                if s[i]==romanchar[j]:
-                    value=charval[j]
-                    break
-            if i+1<n:
-                for j in range(7):
-                    if s[i+1]==romanchar[j]:
-                        nextvalue=charval[j]
-                        break
-            if value<nextvalue:
-                sum-=value
+        translations = {
+            "I": 1,
+            "V": 5,
+            "X": 10,
+            "L": 50,
+            "C": 100,
+            "D": 500,
+            "M": 1000
+        }
+        total = 0
+        for i in range(len(s)):
+            if i + 1 < len(s) and translations[s[i]] < translations[s[i + 1]]:
+                total -= translations[s[i]]
             else:
-                sum+=value
-        return sum
+                total += translations[s[i]]
+                
+        return total
