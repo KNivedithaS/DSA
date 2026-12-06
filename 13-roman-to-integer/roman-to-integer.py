@@ -14,6 +14,5 @@ class Solution(object):
             if i + 1 < len(s) and translations[s[i]] < translations[s[i + 1]]:
                 total -= translations[s[i]]
             else:
-                total += translations[s[i]]
-                
+                total += translations[s[i]]     
         return total
