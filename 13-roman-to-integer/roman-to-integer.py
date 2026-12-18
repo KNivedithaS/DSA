@@ -1,18 +1,13 @@
-class Solution(object):
-    def romanToInt(self, s):
-        translations = {
-            "I": 1,
-            "V": 5,
-            "X": 10,
-            "L": 50,
-            "C": 100,
-            "D": 500,
-            "M": 1000
-        }
-        total = 0
-        for i in range(len(s)):
-            if i + 1 < len(s) and translations[s[i]] < translations[s[i + 1]]:
-                total -= translations[s[i]]
+class Solution:
+    def romanToInt(self,str):
+        r={'M':1000,'D':500,'C':100,'L':50,'X':10,'V':5,'I':1}
+        prev,res=0,0
+        for x in str[::-1]:
+            if r[x]>=prev:
+                res+=r[x]
             else:
-                total += translations[s[i]]     
-        return total
+                res-=r[x]
+            prev=r[x]
+        return res
+
+
