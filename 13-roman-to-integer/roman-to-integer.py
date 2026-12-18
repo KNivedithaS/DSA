@@ -9,5 +9,3 @@ class Solution:
                 res-=r[x]
             prev=r[x]
         return res
-
-
